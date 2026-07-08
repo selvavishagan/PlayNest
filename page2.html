@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlayNest Player</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+▶ PlayNest
+</div>
+
+<div class="nav-buttons">
+
+<span id="welcomeUser" style="font-size:18px;font-weight:bold;color:white;margin-right:15px;"></span>
+
+<button id="themeBtn">🌙</button>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+
+</nav>
+
+<!-- User Dashboard -->
+<section class="dashboard">
+	<div class="dashboard-shell">
+		<div class="welcome-box">
+			<a href="profile.html" id="avatarLink"><img id="userAvatar" src="https://www.gravatar.com/avatar/?d=mp&s=80" alt="avatar"/></a>
+			<div id="welcomeUserSmall">👋 Welcome</div>
+			<div class="dashboard-sub">Your account summary</div>
+		</div>
+		<div class="stats-grid">
+			<div class="stat-card">
+				<div class="stat-title">Videos Watched</div>
+				<div id="statsWatched" class="stat-value">0</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-title">Favorites</div>
+				<div id="statsFavorites" class="stat-value">0</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-title">Watch Time</div>
+				<div id="statsWatchTime" class="stat-value">0m</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-title">Level</div>
+				<div id="statsLevel" class="stat-value">Bronze Viewer</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="hero">
+
+<div class="hero-shell">
+
+<h1>🎥 Discover PlayNest</h1>
+
+<p id="greeting">Welcome!</p>
+
+<p>
+Stream your favorite videos in a clean, modern, and distraction-free experience.
+</p>
+
+<div class="hero-badges">
+<span class="hero-badge">⚡ Direct Play</span>
+<span class="hero-badge">🎵 Music Mode</span>
+<span class="hero-badge">🌐 Smooth UI</span>
+</div>
+
+<input
+id="url"
+type="text"
+placeholder="Paste YouTube URL Here...">
+
+<button class="btn" onclick="playVideo()">
+
+▶ Play Video
+
+</button>
+
+<div class="watch-together-panel">
+  <div class="watch-together-row">
+    <span class="watch-together-title">🤝 Watch Together</span>
+    <span id="roomStatus" class="watch-together-status">Room: ready</span>
+  </div>
+  <div class="watch-together-actions">
+    <input id="roomInput" type="text" placeholder="Create room code or enter code">
+    <button class="btn btn-small" onclick="createOrJoinRoom()">Join Room</button>
+    <button class="btn btn-small alt-btn" onclick="copyWatchTogetherLink()">Copy Room Link</button>
+  </div>
+  <div class="watch-together-join-box">
+    <label for="joinCodeInput">Enter room code from another user:</label>
+    <div class="watch-together-join-row">
+      <input id="joinCodeInput" type="text" placeholder="Example: movie-night">
+      <button class="btn btn-small" onclick="joinRoomByCode()">Enter Code</button>
+    </div>
+  </div>
+  <div id="roomNotice" class="room-notice">Use the same room code in another user profile to join the same live watch session.</div>
+</div>
+
+<div class="share-buttons">
+<a href="https://wa.me/?text=Check%20out%20Mini%20YouTube%20https%3A%2F%2Fexample.com" target="_blank" class="share-btn whatsapp">📱 WhatsApp</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fexample.com" target="_blank" class="share-btn facebook">📘 Facebook</a>
+<a href="https://twitter.com/intent/tweet?text=Check%20out%20Mini%20YouTube&url=https%3A%2F%2Fexample.com" target="_blank" class="share-btn twitter">🐦 Twitter</a>
+</div>
+
+<div id="player"></div>
+
+</div>
+
+</section>
+
+<section class="status-panel">
+
+<div class="status-icon">🌐</div>
+
+<div>
+<h2>Internet Status</h2>
+<p id="internetStatus">Checking...</p>
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+
+<h2>🎬 HD Streaming</h2>
+
+<p>Watch videos in high quality without distractions.</p>
+
+</div>
+
+<div class="card">
+
+<h2>⚡ Fast Loading</h2>
+
+<p>Instantly load any YouTube video using its URL.</p>
+
+</div>
+
+<div class="card">
+
+<h2>🎵 Music Mode</h2>
+
+<p>Relax with background music while browsing.</p>
+
+</div>
+
+<div class="card">
+
+<h2>🌙 Dark Mode</h2>
+
+<p>Switch between light and dark themes anytime.</p>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+
+<h2>📺 Supports</h2>
+
+<p>
+✔ Normal Videos<br>
+✔ Shorts<br>
+✔ Share Links
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>💻 Compatible</h2>
+
+<p>
+Windows<br>
+Android<br>
+MacOS<br>
+Linux
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🔒 Safe</h2>
+
+<p>
+No Login Required.<br>
+No Data Stored.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🚀 Mini YouTube</h2>
+
+<p>
+Modern UI with beautiful effects and responsive design.
+</p>
+
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:30px;opacity:.7;">
+
+© 2026 Mini YouTube | Developed by M. Selva Vishagan
+
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+<script>
+
+let loggedIn=localStorage.getItem("loggedIn");
+
+if(loggedIn!="true"){
+
+window.location="login.html";
+
+}
+
+let user=JSON.parse(localStorage.getItem("user"));
+
+if(user){
+
+document.getElementById("welcomeUser").innerHTML="👋 Welcome, "+user.name;
+
+}
+
+function logout(){
+
+localStorage.removeItem("loggedIn");
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

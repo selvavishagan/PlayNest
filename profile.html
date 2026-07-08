@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profile - PlayNest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">▶ PlayNest</div>
+  <div class="nav-buttons">
+    <button id="themeBtn">🌙</button>
+    <button id="logoutBtn">🚪 Logout</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="profile-shell">
+    <div class="profile-header">
+      <div>
+        <h1>Profile</h1>
+        <p class="section-subtitle">Personalize your account with a display name and avatar.</p>
+      </div>
+      <div class="profile-badge">✨ Premium Profile</div>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-preview-card">
+        <a id="avatarLink" href="page2.html"><img id="avatarPreview" src="https://www.gravatar.com/avatar/?d=mp&s=160" alt="avatar"/></a>
+        <div class="profile-preview-meta">
+          <h3 id="previewName">Your Name</h3>
+          <p>Upload a photo or add a direct image URL</p>
+        </div>
+      </div>
+
+      <div class="profile-form-card">
+        <label class="profile-label" for="nameInput">Display Name</label>
+        <input id="nameInput" type="text" placeholder="Your name" />
+
+        <label class="profile-label" for="avatarInput">Avatar URL</label>
+        <input id="avatarInput" type="text" placeholder="https://...jpg" />
+
+        <label class="profile-label" for="avatarFile">Or upload an image</label>
+        <input id="avatarFile" type="file" accept="image/*" />
+
+        <div class="profile-actions">
+          <button id="saveProfile" class="btn">Save Profile</button>
+          <a href="page2.html" class="btn alt-btn">Cancel</a>
+        </div>
+
+        <p id="saveMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let selectedAvatarDataURL = null;
+
+function getUsers(){
+  try{ const users = JSON.parse(localStorage.getItem('users') || '[]'); return Array.isArray(users) ? users : []; }catch(e){ return []; }
+}
+function saveUsers(users){ localStorage.setItem('users', JSON.stringify(users)); }
+function saveCurrentUser(user){
+  if(!user) return;
+  localStorage.setItem('user', JSON.stringify(user));
+  const email = (user.email || localStorage.getItem('currentUserEmail') || '').toLowerCase();
+  if(email){
+    localStorage.setItem('currentUserEmail', email);
+    const users = getUsers();
+    const index = users.findIndex(u => (u.email || '').toLowerCase() === email);
+    if(index >= 0){
+      users[index] = { ...users[index], ...user, email: user.email || users[index].email };
+    } else {
+      users.push(user);
+    }
+    saveUsers(users);
+  }
+}
+function getCurrentUser(){
+  try{
+    const userJson = localStorage.getItem('user');
+    if(userJson){
+      const parsed = JSON.parse(userJson);
+      if(parsed && typeof parsed === 'object') return parsed;
+    }
+  }catch(e){}
+  const email = (localStorage.getItem('currentUserEmail') || '').toLowerCase();
+  if(!email) return null;
+  const users = getUsers();
+  return users.find(u => (u.email || '').toLowerCase() === email) || null;
+}
+
+// Populate fields from localStorage
+function loadProfile(){
+  const user = getCurrentUser();
+  if(!user) return;
+  if(user.name) {
+    document.getElementById('nameInput').value = user.name;
+    document.getElementById('previewName').textContent = user.name;
+  }
+  if(user.avatar) document.getElementById('avatarInput').value = user.avatar;
+  if(user.avatar) {
+    document.getElementById('avatarPreview').src = user.avatar;
+    if(user.avatar.indexOf('data:') === 0) selectedAvatarDataURL = user.avatar;
+  }
+}
+
+function saveProfile(){
+  const name = document.getElementById('nameInput').value.trim();
+  const avatarUrl = document.getElementById('avatarInput').value.trim();
+  let user = getCurrentUser() || {};
+  if(name) {
+    user.name = name;
+    document.getElementById('previewName').textContent = name;
+  }
+  if(selectedAvatarDataURL){
+    user.avatar = selectedAvatarDataURL;
+  } else if(avatarUrl){
+    user.avatar = avatarUrl;
+  }
+  saveCurrentUser(user);
+  document.getElementById('saveMsg').textContent = 'Profile saved.';
+  document.getElementById('saveMsg').style.display = 'block';
+  setTimeout(()=>{ document.getElementById('saveMsg').style.display='none'; }, 2500);
+}
+
+const avatarFile = document.getElementById('avatarFile');
+if(avatarFile){
+  avatarFile.addEventListener('change', function(e){
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      selectedAvatarDataURL = ev.target.result;
+      document.getElementById('avatarPreview').src = selectedAvatarDataURL;
+      document.getElementById('avatarInput').value = '';
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+const avatarInput = document.getElementById('avatarInput');
+if(avatarInput){
+  avatarInput.addEventListener('input', function(){
+    const v = avatarInput.value.trim();
+    if(v){
+      selectedAvatarDataURL = null;
+      document.getElementById('avatarPreview').src = v;
+    }
+  });
+}
+
+const themeBtn = document.getElementById('themeBtn');
+if(themeBtn){
+  themeBtn.addEventListener('click', ()=>{
+    document.body.classList.toggle('light');
+    localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    themeBtn.innerHTML = document.body.classList.contains('light') ? '☀️' : '🌙';
+  });
+  if(localStorage.getItem('theme') === 'light'){
+    document.body.classList.add('light');
+    themeBtn.innerHTML = '☀️';
+  }
+}
+
+const logoutBtn = document.getElementById('logoutBtn');
+if(logoutBtn){
+  logoutBtn.addEventListener('click', ()=>{
+    localStorage.removeItem('loggedIn');
+    localStorage.removeItem('currentUserEmail');
+    window.location = 'login.html';
+  });
+}
+
+const saveBtn = document.getElementById('saveProfile');
+if(saveBtn) saveBtn.addEventListener('click', saveProfile);
+
+loadProfile();
+</script>
+
+</body>
+</html>

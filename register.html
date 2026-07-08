@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayNest - Register</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.register-box{width:min(100%,460px);padding:35px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:22px;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;border:1px solid rgba(255,255,255,.12);} .register-box h1{color:#ff4444;margin-bottom:10px;font-size:30px;} .register-box p{opacity:.8;margin-bottom:18px;} .register-box input{width:100%;padding:14px 15px;margin:10px 0;border:none;border-radius:12px;font-size:16px;outline:none;} .register-box button{width:100%;padding:14px;margin-top:16px;border:none;border-radius:12px;background:linear-gradient(45deg,#ff3b3b,#ff8c42);color:white;font-size:17px;cursor:pointer;transition:.3s;} .register-box button:hover{transform:translateY(-2px);} a{color:white;text-decoration:none;font-weight:600;} .helper-text{font-size:13px;opacity:.75;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="register-box">
+  <h1>📝 Create Your Account</h1>
+  <p>Join PlayNest with a professional email-based profile.</p>
+  <input type="text" id="name" placeholder="Display name (optional)">
+  <input type="email" id="email" placeholder="Email address" autocomplete="email">
+  <input type="password" id="password" placeholder="Password" autocomplete="new-password">
+  <input type="password" id="confirm" placeholder="Confirm password" autocomplete="new-password">
+  <p class="helper-text">Use a valid email address for a professional account experience.</p>
+  <button onclick="register()">Create Account</button>
+  <br><br>
+  <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+<script>
+function getUsers(){
+  try{ const users = JSON.parse(localStorage.getItem('users') || '[]'); return Array.isArray(users) ? users : []; }catch(e){ return []; }
+}
+function saveUsers(users){ localStorage.setItem('users', JSON.stringify(users)); }
+function setCurrentUser(user){
+  localStorage.setItem('user', JSON.stringify(user));
+  localStorage.setItem('currentUserEmail', user.email);
+  localStorage.setItem('loggedIn', 'true');
+}
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function register(){
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm').value;
+  if(!email || !password || !confirm){ alert('Please fill in your email and password.'); return; }
+  if(!isValidEmail(email)){ alert('Please enter a valid professional email address.'); return; }
+  if(password.length < 4){ alert('Password should be at least 4 characters.'); return; }
+  if(password !== confirm){ alert('Passwords do not match.'); return; }
+  const users = getUsers();
+  const exists = users.find(u => (u.email || '').toLowerCase() === email);
+  if(exists){ alert('An account with this email already exists. Please login instead.'); return; }
+  const newUser = { id: Date.now().toString(), name: name || email.split('@')[0], email, password, avatar:'', watchedCount:0, favoritesCount:0, watchMinutes:0 };
+  users.push(newUser);
+  saveUsers(users);
+  setCurrentUser(newUser);
+  alert('Registration successful! Welcome to PlayNest.');
+  window.location = 'page2.html';
+}
+</script>
+</body>
+</html>

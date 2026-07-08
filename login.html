@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayNest - Login</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.login-box{width:min(100%,420px);padding:35px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:22px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);} 
+.login-box h1{margin-bottom:10px;color:#ff4444;font-size:30px;} .login-box p{opacity:.8;margin-bottom:18px;} .login-box input{width:100%;padding:14px 15px;margin:10px 0;border:none;border-radius:12px;font-size:16px;outline:none;} .login-box button{width:100%;padding:14px;margin-top:16px;background:linear-gradient(45deg,#ff3b3b,#ff8c42);border:none;color:white;font-size:17px;border-radius:12px;cursor:pointer;transition:.3s;} .login-box button:hover{transform:translateY(-2px);} a{color:white;text-decoration:none;font-weight:600;} .helper-text{font-size:13px;opacity:.75;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <h1>🔐 Welcome Back</h1>
+  <p>Access your personal PlayNest dashboard with your email.</p>
+  <input type="email" id="email" placeholder="Email address" autocomplete="email">
+  <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+  <p class="helper-text">Sign in with the email you registered with.</p>
+  <button onclick="login()">Login</button>
+  <br><br>
+  <p>New here? <a href="register.html">Create an account</a></p>
+</div>
+<script>
+function getUsers(){
+  try{ const users = JSON.parse(localStorage.getItem('users') || '[]'); return Array.isArray(users) ? users : []; }catch(e){ return []; }
+}
+function setCurrentUser(user){
+  localStorage.setItem('user', JSON.stringify(user));
+  localStorage.setItem('currentUserEmail', user.email);
+  localStorage.setItem('loggedIn', 'true');
+}
+function login(){
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  if(!email || !password){ alert('Please enter your email and password.'); return; }
+  const users = getUsers();
+  const user = users.find(u => (u.email || '').toLowerCase() === email);
+  if(!user){ alert('No account found for this email. Please register first.'); return; }
+  if(user.password !== password){ alert('Incorrect password.'); return; }
+  setCurrentUser(user);
+  window.location = 'page2.html';
+}
+</script>
+</body>
+</html>
